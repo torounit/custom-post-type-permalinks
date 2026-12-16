@@ -1,12 +1,34 @@
 <?php
+/**
+ * Tests for CPTP_Module_GetArchives.
+ *
+ * @package custom-post-type-permalinks
+ */
 
+/**
+ * Tests for CPTP_Module_GetArchives.
+ */
 class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 
+	/**
+	 * Name of the post type registered by the test.
+	 *
+	 * @var string
+	 */
 	public $post_type;
+
+	/**
+	 * Name of the taxonomy registered by the test.
+	 *
+	 * @var string
+	 */
 	public $taxonomy;
 
+	/**
+	 * Resets the permalink settings before each test.
+	 */
 	public function set_up() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		parent::set_up();
@@ -22,6 +44,9 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 		$this->taxonomy  = cptp_rand_str();
 	}
 
+	/**
+	 * Unregisters the post type and the taxonomy registered by the test.
+	 */
 	public function tear_down() {
 		_unregister_post_type( $this->post_type );
 		_unregister_taxonomy( $this->taxonomy, $this->post_type );
@@ -58,7 +83,7 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 		);
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 	}
@@ -101,6 +126,9 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 		$this->assertTrue( have_posts() );
 	}
 
+	/**
+	 * Data provider: archive type, date path, and the conditional tag that is true for it.
+	 */
 	public function data_archive_types() {
 		return array(
 			'yearly'  => array( 'yearly', '/2012/', 'is_year' ),
@@ -155,7 +183,7 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 	 * @param string $is_date Conditional tag of the date archive.
 	 */
 	public function test_links_use_has_archive_slug_with_front( $type, $date, $is_date ) {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$front = cptp_rand_str();
 		$wp_rewrite->set_permalink_structure( '/' . $front . '/%postname%/' );
@@ -285,7 +313,7 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 			wp_set_object_terms( $post_id, $term_obj->slug, $this->taxonomy );
 		}
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -494,7 +522,7 @@ class CPTP_Module_GetArchives_Test extends WP_UnitTestCase {
 	 * @param string $is_date Conditional tag of the date archive.
 	 */
 	public function test_links_are_unchanged_with_front_when_has_archive_is_true( $type, $date, $is_date ) {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$front = cptp_rand_str();
 		$wp_rewrite->set_permalink_structure( '/' . $front . '/%postname%/' );

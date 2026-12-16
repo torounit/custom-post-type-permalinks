@@ -111,7 +111,7 @@ class CPTP_Util_Test extends WP_UnitTestCase {
 	 * @test
 	 */
 	public function test_sort_terms() {
-		for ( $i = 0; $i < 10; $i ++ ) {
+		for ( $i = 0; $i < 10; $i++ ) {
 			$this->factory->category->create(
 				array(
 					'name' => cptp_rand_str(),
@@ -140,5 +140,4 @@ class CPTP_Util_Test extends WP_UnitTestCase {
 		);
 		$this->assertEquals( $expected, $categories );
 	}
-
 }

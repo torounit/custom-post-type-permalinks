@@ -5,37 +5,38 @@
  * @package custom-post-type-permalinks
  */
 
+// Load the PHPUnit Polyfills.
 require dirname( __DIR__ ) . '/vendor/yoast/phpunit-polyfills/phpunitpolyfills-autoload.php';
 
-$_tests_dir = getenv( 'WP_TESTS_DIR' );
+$cptp_tests_dir = getenv( 'WP_TESTS_DIR' );
 
-if ( ! $_tests_dir ) {
-	$_tests_dir = rtrim( sys_get_temp_dir(), '/\\' ) . '/wordpress-tests-lib';
+if ( ! $cptp_tests_dir ) {
+	$cptp_tests_dir = rtrim( sys_get_temp_dir(), '/\\' ) . '/wordpress-tests-lib';
 }
 
-if ( ! file_exists( $_tests_dir . '/includes/functions.php' ) ) {
-	echo "Could not find $_tests_dir/includes/functions.php, have you run bin/install-wp-tests.sh ?" . PHP_EOL;
+if ( ! file_exists( $cptp_tests_dir . '/includes/functions.php' ) ) {
+	echo "Could not find $cptp_tests_dir/includes/functions.php, have you run bin/install-wp-tests.sh ?" . PHP_EOL;
 	exit( 1 );
 }
 
 // Give access to tests_add_filter() function.
-require_once $_tests_dir . '/includes/functions.php';
+require_once $cptp_tests_dir . '/includes/functions.php';
 
 /**
  * Manually load the plugin being tested.
  */
-function _manually_load_plugin() {
-	require dirname( dirname( __FILE__ ) ) . '/custom-post-type-permalinks.php';
+function cptp_manually_load_plugin() {
+	require dirname( __DIR__, 1 ) . '/custom-post-type-permalinks.php';
 }
-tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
+tests_add_filter( 'muplugins_loaded', 'cptp_manually_load_plugin' );
 
 // Start up the WP testing environment.
-require $_tests_dir . '/includes/bootstrap.php';
+require $cptp_tests_dir . '/includes/bootstrap.php';
 
 /**
  * Returns a random string that is never all digits.
  *
- * rand_str() returns hex characters, so it is all digits about 0.36% of the
+ * The rand_str() function returns hex characters, so it is all digits about 0.36% of the
  * time. An all-digit slug matches the page number groups in rewrite rules
  * (#129), and an all-digit post type or taxonomy name turns into an integer
  * array key. Either way, tests fail at random.

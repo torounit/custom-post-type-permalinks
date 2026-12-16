@@ -1,10 +1,32 @@
 <?php
+/**
+ * Tests for CPTP_Module_Permalink.
+ *
+ * @package custom-post-type-permalinks
+ */
 
+/**
+ * Tests for CPTP_Module_Permalink.
+ */
 class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 
+	/**
+	 * Name of the post type registered by the test.
+	 *
+	 * @var string
+	 */
 	public $post_type;
+
+	/**
+	 * Name of the taxonomy registered by the test.
+	 *
+	 * @var string
+	 */
 	public $taxonomy;
 
+	/**
+	 * Resets the permalink settings before each test.
+	 */
 	public function set_up() {
 		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
@@ -28,6 +50,9 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		$this->taxonomy  = 'ctax';
 	}
 
+	/**
+	 * Unregisters the post type and the taxonomy registered by the test.
+	 */
 	public function tear_down() {
 		_unregister_post_type( $this->post_type );
 		_unregister_taxonomy( $this->taxonomy );
@@ -96,7 +121,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		$user_id = $this->factory->user->create();
 
 		$id = 0;
-		for ( $i = 0; $i < 4; $i ++ ) {
+		for ( $i = 0; $i < 4; $i++ ) {
 			$id = $this->factory->post->create(
 				array(
 					'post_type'   => $this->post_type,
@@ -146,6 +171,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Permalinks of a hierarchical post type resolve to the post, its comment pages and its attachments.
 	 *
 	 * @test
 	 * @group permalink
@@ -182,7 +208,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		$user_id = $this->factory->user->create();
 
 		$id = 0;
-		for ( $i = 0; $i < 4; $i ++ ) {
+		for ( $i = 0; $i < 4; $i++ ) {
 			$id = $this->factory->post->create(
 				array(
 					'post_type'   => $this->post_type,
@@ -233,6 +259,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Permalinks with hierarchical terms resolve to the post, whichever of its terms they contain.
 	 *
 	 * @test
 	 * @group permalink
@@ -283,7 +310,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 
 		$term_id   = 0;
 		$slug_list = array();
-		for ( $i = 0; $i < 4; $i ++ ) {
+		for ( $i = 0; $i < 4; $i++ ) {
 			$term_id     = $this->factory->term->create(
 				array(
 					'taxonomy' => $this->taxonomy,
@@ -303,7 +330,7 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		$single_term_link = get_permalink( $id );
 		$this->assertEquals( $id, url_to_postid( get_permalink( $id ) ) );
 
-		// 全てのタームにチェックが付いていた場合。
+		// When the post has all of the terms.
 		wp_set_post_terms( $id, $slug_list, $this->taxonomy );
 		$this->assertEquals( $id, url_to_postid( get_permalink( $id ) ) );
 		$this->assertEquals( get_permalink( $id ), $single_term_link );
@@ -395,9 +422,8 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		$this->assertEquals( $attachment_id, url_to_postid( get_attachment_link( $attachment_id ) ) );
 
 		if ( version_compare( $wp_version, '5.7', '>=' ) ) {
-			$this->assertEquals( home_url( '?attachment_id='. $attachment_id ), get_attachment_link( $attachment_id ) );
-		}
-		else {
+			$this->assertEquals( home_url( '?attachment_id=' . $attachment_id ), get_attachment_link( $attachment_id ) );
+		} else {
 			$attachment_link = user_trailingslashit( trailingslashit( $post_link ) . get_post( $attachment_id )->post_name );
 			$this->assertEquals( $attachment_link, get_attachment_link( $attachment_id ) );
 		}
@@ -493,6 +519,8 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The WPML String Translation filter gets the slug placeholder of the post type.
+	 *
 	 * @test
 	 * @group permalink
 	 * @group wpml
@@ -521,4 +549,3 @@ class CPTP_Module_Permalink_Test extends WP_UnitTestCase {
 		);
 	}
 }
-

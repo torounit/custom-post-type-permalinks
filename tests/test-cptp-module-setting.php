@@ -1,9 +1,20 @@
 <?php
+/**
+ * Tests for CPTP_Module_Setting.
+ *
+ * @package custom-post-type-permalinks
+ */
 
+/**
+ * Tests for CPTP_Module_Setting.
+ */
 class CPTP_Module_Setting_Test extends WP_UnitTestCase {
 
+	/**
+	 * Resets the permalink settings before each test.
+	 */
 	public function set_up() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		parent::set_up();
 
@@ -17,11 +28,11 @@ class CPTP_Module_Setting_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The cptp_version option holds the current plugin version.
+	 *
 	 * @test
 	 */
 	public function test_cptp_version() {
 		$this->assertEquals( CPTP_VERSION, get_option( 'cptp_version' ) );
 	}
-
 }
-
