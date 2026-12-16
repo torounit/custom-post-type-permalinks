@@ -15,5 +15,6 @@
   "bugs": {
     "url": "https://github.com/torounit/custom-post-type-permalinks/issues"
   },
+  "packageManager": "pnpm@12.29.0",
   "homepage": "https://github.com/torounit/custom-post-type-permalinks#readme"
 }

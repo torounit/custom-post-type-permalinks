@@ -12,10 +12,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Run tests
-npx @wordpress/env run --env-cwd='wp-content/plugins/custom-post-type-permalinks' tests-wordpress composer test
+pnpm dlx @wordpress/env run --env-cwd='wp-content/plugins/custom-post-type-permalinks' tests-wordpress composer test
 
 # Run tests in multisite mode
-npx @wordpress/env run --env-cwd='wp-content/plugins/custom-post-type-permalinks' tests-wordpress bash -c 'WP_MULTISITE=1 composer test'
+pnpm dlx @wordpress/env run --env-cwd='wp-content/plugins/custom-post-type-permalinks' tests-wordpress bash -c 'WP_MULTISITE=1 composer test'
 ```
 
 ### Lint / Code Quality
