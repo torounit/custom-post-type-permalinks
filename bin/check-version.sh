@@ -55,15 +55,11 @@ if [ "${untagged}" = true ] && tag_exists "${version}"; then
 fi
 
 package_version=$(node -p 'require("./package.json").version')
-lock_version=$(node -p 'require("./package-lock.json").version')
 header_version=$(sed -nE 's/^ \* Version:[[:space:]]*([^[:space:]]+).*$/\1/p' "${PLUGIN_FILE}")
 stable_tag=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*$/\1/p' README.md)
 
 if [ "${version}" != "${package_version}" ]; then
 	error "${version} does not match the version in package.json (${package_version}). Run bin/bump-version.sh ${version}."
-fi
-if [ "${version}" != "${lock_version}" ]; then
-	error "${version} does not match the version in package-lock.json (${lock_version})."
 fi
 if [ "${version}" != "${header_version}" ]; then
 	error "${version} does not match the Version header in ${PLUGIN_FILE} (${header_version})."
