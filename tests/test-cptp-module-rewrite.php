@@ -1,5 +1,13 @@
 <?php
+/**
+ * Tests for CPTP_Module_Rewrite.
+ *
+ * @package custom-post-type-permalinks
+ */
 
+/**
+ * Tests for CPTP_Module_Rewrite.
+ */
 class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 	/**
@@ -7,7 +15,18 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 */
 	const REDIRECTED = 'CPTP random content redirect';
 
+	/**
+	 * Name of the post type registered by the test.
+	 *
+	 * @var string
+	 */
 	public $post_type;
+
+	/**
+	 * Name of the taxonomy registered by the test.
+	 *
+	 * @var string
+	 */
 	public $taxonomy;
 
 	/**
@@ -17,8 +36,11 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 */
 	private $redirect_location;
 
+	/**
+	 * Resets the permalink settings before each test.
+	 */
 	public function set_up() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		parent::set_up();
@@ -41,12 +63,16 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$this->taxonomy  = cptp_rand_str();
 	}
 
+	/**
+	 * Unregisters the post type and the taxonomy registered by the test.
+	 */
 	public function tear_down() {
 		_unregister_post_type( $this->post_type );
 		_unregister_taxonomy( $this->taxonomy, $this->post_type );
 	}
 
 	/**
+	 * The post type archive resolves.
 	 *
 	 * @test
 	 * @group rewrite
@@ -64,7 +90,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		);
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -81,6 +107,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Yearly, monthly and daily archives of the post type resolve, with their next pages.
 	 *
 	 * @test
 	 * @group rewrite
@@ -109,7 +136,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		);
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -133,6 +160,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Date archives of the post type are 404 when they are disabled.
 	 *
 	 * @test
 	 * @group rewrite
@@ -164,7 +192,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		);
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -174,6 +202,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Date archives of the post type resolve under the date front, when the permalink structure starts with the year.
 	 *
 	 * @test
 	 * @group rewrite
@@ -202,7 +231,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		);
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -227,6 +256,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * The author archive of the post type is 404 when author_archive is false.
 	 *
 	 * @test
 	 * @group rewrite
@@ -261,7 +291,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$user->user_nicename;
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -270,6 +300,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The author archive of the post type resolves by default, with its next page.
 	 *
 	 * @test
 	 * @group rewrite
@@ -301,7 +332,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$user->user_nicename;
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -315,6 +346,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Category archives of the post type resolve, with their next pages.
 	 *
 	 * @test
 	 * @group rewrite
@@ -361,7 +393,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$category_obj = get_category( $cat_id );
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$category_base = get_option( 'category_base', 'category' );
 		$wp_rewrite->flush_rules();
@@ -409,7 +441,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$category_obj = get_category( $cat_id );
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 		$this->go_to( home_url( '/' . $post_type_object->rewrite['slug'] . '/category/' . $category_obj->slug ) );
@@ -430,7 +462,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_cpt_category_archive_with_string_taxonomies() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		register_post_type(
@@ -455,6 +487,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 
 
 	/**
+	 * Term archives of a taxonomy of the post type resolve, with their next pages.
 	 *
 	 * @test
 	 * @group rewrite
@@ -508,7 +541,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$taxonomy_slug = $taxonomy->rewrite['slug'];
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 		$this->assertEquals( home_url( $post_type_object->rewrite['slug'] . '/' . $taxonomy_slug . '/' . $term_obj->slug . '/' ), get_term_link( $term_obj, $taxonomy ) );
@@ -520,6 +553,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Yearly archives of a term of the post type resolve, with their next pages.
 	 *
 	 * @test
 	 * @group rewrite
@@ -573,7 +607,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$taxonomy_slug = $taxonomy->rewrite['slug'];
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 		$this->go_to( home_url( $post_type_object->rewrite['slug'] . '/' . $taxonomy_slug . '/' . $term_obj->slug . '/date/2012' ) );
@@ -584,6 +618,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Term archives are limited to the post type when add_post_type_for_tax is on.
 	 *
 	 * @test
 	 * @group rewrite
@@ -638,7 +673,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$taxonomy_slug = $taxonomy->rewrite['slug'];
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 		$this->assertEquals( home_url( $post_type_object->rewrite['slug'] . '/' . $taxonomy_slug . '/' . $term_obj->slug . '/' ), get_term_link( $term_obj, $taxonomy ) );
@@ -703,7 +738,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @return string[]
 	 */
 	private function get_taxonomy_rules_under_post_type() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$taxonomy_slug = get_taxonomy( $this->taxonomy )->rewrite['slug'];
@@ -750,7 +785,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$term_obj = $this->create_term_with_posts();
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -812,7 +847,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_term_link_uses_has_archive_slug_with_front() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$front = cptp_rand_str();
 		$wp_rewrite->set_permalink_structure( '/' . $front . '/%postname%/' );
@@ -877,7 +912,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		wp_set_object_terms( $post_id, $child->term_id, $this->taxonomy );
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -953,6 +988,9 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		}
 	}
 
+	/**
+	 * Data provider: values of the has_archive argument of register_post_type().
+	 */
 	public function data_has_archive() {
 		return array(
 			'true'   => array( true ),
@@ -995,7 +1033,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		$term_obj = $this->create_term_with_posts();
 
 		do_action( 'wp_loaded' );
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$wp_rewrite->flush_rules();
 
@@ -1229,7 +1267,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_term_archive_with_front_and_taxonomy_registered_first() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 		$front = cptp_rand_str();
 		$wp_rewrite->set_permalink_structure( '/' . $front . '/%postname%/' );
@@ -1339,6 +1377,8 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * Requests a URL up to the action the random redirect is sent on.
 	 *
 	 * @param string $url URL to request.
+	 *
+	 * @throws WP_Tests_Exception If the request throws anything other than the redirect.
 	 */
 	private function go_to_until_redirect( $url ) {
 		$this->redirect_location = null;
@@ -1361,7 +1401,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @return string
 	 */
 	private function random_url( $path ) {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		return home_url( '/' . $wp_rewrite->get_random_base() . '/' . ltrim( $path, '/' ) );
@@ -1378,8 +1418,11 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 		return $this->random_url( substr( $archive_url, strlen( home_url( '/' ) ) ) );
 	}
 
+	/**
+	 * Regenerates the rewrite rules after the post types and taxonomies are registered.
+	 */
 	private function flush_rules() {
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		do_action( 'wp_loaded' );
@@ -1508,7 +1551,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * Asserts that the last request is not a random content request.
 	 */
 	private function assertNotRandom() {
-		/** @var WP_Query $wp_the_query */
+		/* @var WP_Query $wp_the_query */
 		global $wp_the_query;
 
 		$this->assertNull( $this->redirect_location, 'The request redirected.' );
@@ -1521,7 +1564,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	 * @param string[] $post_types Post type names.
 	 */
 	private function assertRandomPostTypes( $post_types ) {
-		/** @var WP_Query $wp_the_query */
+		/* @var WP_Query $wp_the_query */
 		global $wp_the_query;
 
 		$this->assertTrue( wp_is_random_content_query( $wp_the_query ) );
@@ -1573,7 +1616,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	public function test_random_rules_do_not_change_the_other_rules() {
 		$this->set_up_random_content();
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$this->create_random_fixture();
@@ -1749,7 +1792,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	public function test_random_url_uses_archive_slug_without_front() {
 		$this->set_up_random_content();
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$wp_rewrite->set_permalink_structure( '/blog/%postname%/' );
@@ -1843,7 +1886,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	public function test_no_random_url_of_post_type_that_is_not_randomable() {
 		$this->set_up_random_content();
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$fixture = $this->create_random_fixture( array( 'randomable' => false ) );
@@ -1873,7 +1916,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	public function test_no_random_rules_when_random_content_redirects_are_disabled() {
 		$this->set_up_random_content();
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$fixture = $this->create_random_fixture();
@@ -1908,7 +1951,7 @@ class CPTP_Module_Rewrite_Test extends WP_UnitTestCase {
 	public function test_random_rules_do_not_replace_top_rules() {
 		$this->set_up_random_content();
 
-		/** @var WP_Rewrite $wp_rewrite */
+		/* @var WP_Rewrite $wp_rewrite */
 		global $wp_rewrite;
 
 		$this->create_random_fixture();
